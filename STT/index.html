@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeMo Speech-to-Text Studio</title>
+    <meta
+      name="description"
+      content="A speech-to-text interface with NeMo model selection and live transcript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-a"></div>
+    <div class="background-glow glow-b"></div>
+
+    <main class="shell">
+      <section class="hero-card">
+        <div class="eyebrow">NVIDIA NeMo ASR interface</div>
+        <h1>Speech to text</h1>
+        <p class="lede">Select a model, then click the mic button to start speaking.</p>
+
+        <div class="control-grid">
+          <label class="field">
+            <span class="field-label">Model</span>
+            <select id="modelSelect" aria-label="Speech to text model"></select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Language</span>
+            <select id="languageSelect" aria-label="Recognition language">
+              <option value="en-US">English (US)</option>
+              <option value="en-GB">English (UK)</option>
+              <option value="fr-FR">French</option>
+              <option value="es-ES">Spanish</option>
+              <option value="de-DE">German</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="toggleButton" class="primary-button" type="button">Mic</button>
+          <button id="clearButton" class="secondary-button" type="button">Clear transcript</button>
+        </div>
+
+        <div class="status-bar" aria-live="polite">
+          <div>
+            <span class="status-label">Status</span>
+            <div id="statusText" class="status-value">Idle</div>
+          </div>
+          <div>
+            <span class="status-label">Time left</span>
+            <div id="timeLeft" class="status-value">25.0s</div>
+          </div>
+        </div>
+
+        <div id="supportNotice" class="support-notice" hidden></div>
+      </section>
+
+      <section class="transcript-card">
+        <div class="card-header">
+          <div>
+            <div class="card-kicker">Transcript</div>
+            <h2>Live text appears here.</h2>
+          </div>
+          <div class="model-pill" id="selectedModelPill"></div>
+        </div>
+
+        <div class="meter-shell" aria-hidden="true">
+          <div class="meter-track">
+            <div id="meterFill" class="meter-fill"></div>
+          </div>
+          <div class="meter-caption">Recording activity</div>
+        </div>
+
+        <div id="transcriptOutput" class="transcript-output" aria-live="polite" aria-atomic="false">
+          Start speaking to see your transcript here.
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
